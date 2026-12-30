@@ -28,7 +28,17 @@ test('refuses a character code it cannot turn into text', () => assert.throws(()
 test('refuses a date that does not exist', () => assert.throws(() => readAnswer('a-b', page({ checked: '2026-02-30' })), /checked/));
 test('requires a sources section', () => assert.throws(() => readAnswer('a-b', page({ body: '<time datetime="2026-12-29"></time>' })), /sources/i));
 test('requires the checked date on the page', () => assert.throws(() => readAnswer('a-b', page({ body: '<h2 id="sources"></h2>' })), /checked/));
+test('requires the visible date to match', () => assert.throws(() => readAnswer('a-b', page({ body: '<h2 id="sources"></h2><time datetime="2026-12-29">December 28, 2026</time>' })), /December 29, 2026/));
+test('refuses a page still hidden from search engines', () => assert.throws(() => readAnswer('a-b', `<meta name="robots" content="noindex">${page()}`), /robots/));
 
+test('refuses leftover template text', async (t) => {
+  const root = await folder(t, { '_template/index.html': '<style>dialog[open]{}</style><h1>[The question]</h1>', 'a/index.html': `${page()}<p>[The question]</p>` });
+  await assert.rejects(buildIndex(root), /a: .*\[The question\]/);
+});
+test('allows brackets of its own', async (t) => {
+  const root = await folder(t, { '_template/index.html': '<style>dialog[open]{}</style><h1>[The question]</h1>', 'a/index.html': `${page()}<style>dialog[open]{}</style>[1]` });
+  assert.equal((await buildIndex(root)).length, 1);
+});
 test('lists newest first and skips the working folders', async (t) => {
   const root = await folder(t, { 'old/index.html': page(), 'new/index.html': page({ published: '2027-01-02' }), '_template/index.html': 'x', 'scripts/a.mjs': '', 'test/a.mjs': '', '.git/x': '', 'README.md': '' });
   assert.deepEqual((await buildIndex(root)).map((entry) => entry.slug), ['new', 'old']);

@@ -23,8 +23,8 @@ The list on mrweb.dev picks it up within about 20 minutes.
 
 ## Update an answer
 
-Change the page, then its checked date in both places: the `answer:checked` line and the
-`<time>` near the end. Run the two commands again. In `networking-on-a-budget`, raise the `?v=`
+Change the page, then its checked date in all three places: the `answer:checked` line, and the
+`<time>` near the end, which has the date in its code and in its text. Run the two commands again. In `networking-on-a-budget`, raise the `?v=`
 number when you change `styles.css` or `app.js`.
 
 `answers.json` is generated. Don't edit it by hand.

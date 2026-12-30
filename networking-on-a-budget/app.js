@@ -60,7 +60,7 @@ const SITES = {
 const leave = $('leave');
 document.addEventListener('click', e => {
   const link = e.target.closest('a[href]');
-  if (!link || leave.contains(link) || !/^https?:$/.test(link.protocol) || link.origin === location.origin) return;
+  if (!link || leave.contains(link) || !/^https?:$/.test(link.protocol) || link.origin === location.origin || /(^|\.)mrweb\.dev$/.test(link.hostname)) return;
   // Ctrl, Cmd and Shift clicks already ask the browser for a new tab or window.
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
