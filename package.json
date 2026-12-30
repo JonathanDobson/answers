@@ -1,0 +1,10 @@
+{
+  "name": "answers",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.2" },
+  "scripts": {
+    "index": "node scripts/index.mjs",
+    "test": "node --test"
+  }
+}
